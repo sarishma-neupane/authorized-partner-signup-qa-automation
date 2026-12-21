@@ -19,7 +19,8 @@ from utils.email_helper import create_test_email, get_otp
 def open_account_setup(driver):
     driver.get("https://authorized-partner.vercel.app/")
 
-    join_button = (By.XPATH, "//button[normalize-space()='Join Us Now']")
+    join_button = (By.XPATH,"//button[normalize-space()='Join Us Now']")
+
     WebDriverWait(driver, 15).until(EC.element_to_be_clickable(join_button)).click()
 
     agreement = AgreementPage(driver)
@@ -27,12 +28,15 @@ def open_account_setup(driver):
     agreement.click_continue()
 
     account = AccountSetupPage(driver)
+
     WebDriverWait(driver, 15).until(EC.visibility_of_element_located(account.First_name))
+
     return account
 
 
 def test_empty_account_setup(driver):
     account = open_account_setup(driver)
+
     account.click_next()
 
     page_text = driver.find_element(By.TAG_NAME, "body").text
@@ -63,11 +67,9 @@ def test_valid_account_details(driver):
     account = open_account_setup(driver)
 
     test_email, email_token = create_test_email()
+    print("Signup email:", test_email)
 
-    phone_number = (
-        f"{random.choice(['984', '985', '986'])}"
-        f"{random.randint(1000000, 9999999)}"
-    )
+    phone_number = (f"{random.choice(['984', '985', '986'])}"f"{random.randint(1000000, 9999999)}")
 
     account.enter_first_name("Test")
     account.enter_last_name("User")
@@ -88,35 +90,37 @@ def test_valid_account_details(driver):
     email_page.verify_otp(otp)
 
     agency = AgencyDetailsPage(driver)
-    WebDriverWait(driver, 10).until(EC.visibility_of_element_located(agency.Agency_name))
-    agency.enter_agency_details(
-        "XYZ travel agency",
-        "Manager",
-        "agency@gmail.com",
-        "https://www.google.com",
-        "Kathmandu, Nepal"
-    )
+
+    WebDriverWait(driver, 30).until(EC.visibility_of_element_located(agency.Agency_name))
+
+    print("OTP verified successfully. Agency Details page opened.")
+
+    agency.enter_agency_details("XYZ travel agency","Manager","agency@gmail.com","www.google.com","Kathmandu, Nepal")
+
     agency.select_region("Nepal")
     agency.click_next()
 
     experience = ProfessionalExperiencePage(driver)
-    experience.enter_experience_details(
-        "50",
-        "Undergraduate admissions to Canada",
-        "90"
-    )
+
+    WebDriverWait(driver, 30).until(EC.visibility_of_element_located(experience.Students_recruited))
+
+    experience.enter_experience_details("50","Undergraduate admissions to Canada","90")
+
     experience.click_next()
 
     verification = VerificationPreferencesPage(driver)
-    verification.enter_business_details(
-        "Test001",
-        "Test certification details"
-    )
+
+    WebDriverWait(driver, 30).until(EC.visibility_of_element_located(verification.Business_registration_number))
+
+    verification.enter_business_details("12345","ICEF Certified Education Agent")
+
     verification.select_country("Canada")
     verification.select_institution_types()
 
     file_path = os.path.abspath("test_document.txt")
     verification.upload_documents(file_path)
+
     verification.click_submit()
 
+    print("Verification and Preferences submitted.")
 
