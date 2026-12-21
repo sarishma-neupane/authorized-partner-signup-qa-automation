@@ -1,4 +1,4 @@
-
+import time
 import os
 import random
 
@@ -128,4 +128,6 @@ def test_valid_account_details(driver):
     assert driver.find_element(By.XPATH, "//*[normalize-space()='Agency Details']").is_displayed()
 
     print("Signup completed successfully. Profile dashboard displayed.")
+
+    time.sleep(10)
 
