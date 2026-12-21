@@ -122,5 +122,10 @@ def test_valid_account_details(driver):
 
     verification.click_submit()
 
-    print("Verification and Preferences submitted.")
+    # Wait for the profile dashboard after submission
+    WebDriverWait(driver, 30).until(EC.visibility_of_element_located((By.XPATH, "//*[normalize-space()='My Profile']")))
+
+    assert driver.find_element(By.XPATH, "//*[normalize-space()='Agency Details']").is_displayed()
+
+    print("Signup completed successfully. Profile dashboard displayed.")
 
