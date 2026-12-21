@@ -1,0 +1,2 @@
+This is a sample document created for signup automation testing.
+It does not contain real business or personal information.
