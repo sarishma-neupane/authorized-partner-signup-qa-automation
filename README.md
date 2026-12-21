@@ -4,16 +4,19 @@
 
 This project automates the signup process of the Authorized Partner platform using Selenium WebDriver and Pytest.
 
-The automation follows the Page Object Model (POM) to keep test cases organized and reusable.
+The project follows the Page Object Model (POM) design pattern to keep the automation code organized and reusable.
+
+**Website:** https://authorized-partner.vercel.app/
 
 ## Tools and Technologies
 
-- Python
-- Selenium WebDriver
-- Pytest
+- Python 3.14
+- Selenium WebDriver 4.55.0
+- Pytest 9.2.0
+- Pytest HTML 4.2.0
 - Requests
 - Mail.tm API
-- Pytest HTML Report
+- Google Chrome
 
 ## Project Structure
 
@@ -30,8 +33,6 @@ authorized-partner-signup-automation/
 │   └── verification_preferences_page.py
 │
 ├── tests/
-│   ├── test_browser.py
-│   ├── test_agreement.py
 │   └── test_account_setup.py
 │
 ├── utils/
@@ -43,39 +44,56 @@ authorized-partner-signup-automation/
 └── README.md
 ```
 
-## Features Tested
+## Features Automated
 
 - Opening the signup website
-- Accepting the agreement
-- Empty account details validation
-- Invalid account details validation
+- Accepting the user agreement
+- Empty and invalid input validation
 - Account registration with valid details
-- Email OTP verification using Mail.tm
+- Temporary email creation using Mail.tm
+- Automatic email OTP retrieval and verification
 - Agency details submission
 - Professional experience details
-- Verification preferences and document upload
+- Verification preferences
+- Document upload
+- Final profile dashboard verification
 
-## Installation
+## Environment and Setup
+
+**Prerequisites:**
+- Python installed
+- Google Chrome installed
+- Internet connection
+
+**Installation:**
 
 1. Clone the repository:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/sarishma-neupane/authorized-partner-signup-qa-automation.git
 ```
 
-2. Navigate to the project directory:
+2. Navigate to the project:
 
 ```bash
-cd authorized-partner-signup-automation
+cd authorized-partner-signup-qa-automation
 ```
 
-3. Create and activate a virtual environment:
+3. Create a virtual environment:
 
 ```bash
 python -m venv venv
 ```
 
-4. Install dependencies:
+4. Activate the virtual environment:
+
+Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+5. Install dependencies:
 
 ```bash
 pip install -r requirements.txt
@@ -86,28 +104,31 @@ pip install -r requirements.txt
 Run all tests:
 
 ```bash
-pytest -v
+pytest tests/test_account_setup.py -v -s
 ```
 
-Run a specific test file:
+Run only the valid signup test:
 
 ```bash
-pytest tests/test_browser.py -v
-pytest tests/test_agreement.py -v
-pytest tests/test_account_setup.py -v
+pytest tests/test_account_setup.py::test_valid_account_details -v -s
 ```
 
-## Test Reports
-
-Generate an HTML report:
+Generate an HTML test report:
 
 ```bash
-pytest --html=report.html --self-contained-html
+pytest tests/test_account_setup.py -v -s --html=report.html --self-contained-html
 ```
+
+## Test Data
+
+- Test account details are generated during execution.
+- Temporary email addresses are created using the Mail.tm API.
+- OTP is retrieved automatically from the temporary email inbox.
+- A sample document (`test_document.txt`) is used for document upload.
 
 ## Notes
 
-- Google Chrome must be installed.
-- Selenium WebDriver is used for browser automation.
-- Mail.tm is used for temporary email creation and OTP retrieval.
-- The full signup test creates a temporary account and depends on the availability of the application and email service.
+- Google Chrome must be installed before running the tests.
+- An active internet connection is required.
+- The signup test creates a new temporary account each time it runs.
+- Successful execution depends on the availability of the application and Mail.tm service.
